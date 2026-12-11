@@ -14,6 +14,15 @@ try {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   cacheComponents: true,
+  async rewrites() {
+    return [
+      {
+        source: "/.well-known/atproto-did",
+        has: [{ type: "host", value: "taylor-labs\\.com" }],
+        destination: "/.well-known/atproto-did.txt",
+      },
+    ];
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
